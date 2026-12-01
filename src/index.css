@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --teal: #0f766e;
+  --amber: #f59e0b;
+  --cream: #fafaf9;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+}
+
+/* Scrollbar hide for chip rows */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+    min-height: 44px;
+  }
+  .btn-amber {
+    @apply btn bg-amber text-ink hover:bg-amber-400 shadow-glow px-5;
+  }
+  .btn-teal {
+    @apply btn bg-teal text-white hover:bg-teal-600 px-5;
+  }
+  .btn-outline {
+    @apply btn border-2 border-teal text-teal hover:bg-teal hover:text-white px-5;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white text-ink hover:border-teal hover:text-teal px-4;
+  }
+  .chip {
+    @apply inline-flex items-center whitespace-nowrap rounded-full border border-line bg-white px-4 text-sm font-medium text-muted transition-colors hover:border-teal hover:text-teal;
+    min-height: 40px;
+  }
+  .chip-active {
+    @apply border-teal bg-teal text-white hover:text-white;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .section-title {
+    @apply font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl;
+  }
+  .section-kicker {
+    @apply mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-4 text-base text-ink placeholder:text-muted/70 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20;
+    min-height: 48px;
+  }
+}
+
+/* Dotted texture background for hero */
+.bg-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-grid-teal {
+  background-image:
+    linear-gradient(rgba(15, 118, 110, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 110, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sheen on product card hover */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Progress bar shimmer */
+.shimmer {
+  background: linear-gradient(90deg, #f59e0b 0%, #fcd34d 50%, #f59e0b 100%);
+  background-size: 200% 100%;
+  animation: shine 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
